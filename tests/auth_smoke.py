@@ -100,7 +100,7 @@ def capture_screenshots(jar):
         for module, marker in [["destinos","Chapada Diamantina Demo"],["pacotes","Roteiro de natureza Demo"]]:
             assert page.goto(BASE + "/" + module + ".php", wait_until="networkidle").status == 200
             assert page.url.endswith("/" + module + ".php") and marker in page.content(), module
-            page.screenshot(path=str(out / (module + ".jpg")), type="jpeg", quality=76)
+            page.screenshot(path=str(out / (module + ".jpg")), type="jpeg", quality=76, full_page=True)
         browser.close()
     # Transfer of verified fictitious screenshots for this documentation update only.
     import base64
