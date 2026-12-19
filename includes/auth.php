@@ -37,6 +37,7 @@ function login_user(string $email, string $senha): bool
         return false;
     }
 
+    session_regenerate_id(true);
     $_SESSION['usuario'] = [
         'id' => (int) $usuario['id'],
         'nome' => $usuario['nome'],
@@ -44,4 +45,12 @@ function login_user(string $email, string $senha): bool
         'papel' => $usuario['papel'],
     ];
     return true;
+}
+
+function login_csrf_token(): string
+{
+    if (empty($_SESSION['login_csrf'])) {
+        $_SESSION['login_csrf'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['login_csrf'];
 }

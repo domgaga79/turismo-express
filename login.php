@@ -19,6 +19,7 @@ $flashMessages = consume_flash();
 </head>
 <body class="login-page">
     <form class="login-card form" method="post" action="processa_login.php">
+        <input type="hidden" name="csrf_token" value="<?= e(login_csrf_token()) ?>">
         <div class="brand-mark">✈️</div>
         <h1>Turismo Express</h1>
         <p>Entre para gerenciar pacotes, clientes, reservas, pagamentos e vouchers.</p>
@@ -26,13 +27,12 @@ $flashMessages = consume_flash();
             <div class="toast <?= e($msg['type']) ?>"><?= e($msg['message']) ?></div>
         <?php endforeach; ?>
         <label>E-mail
-            <input type="email" name="email" required autofocus value="admin@turismo.local">
+            <input type="email" name="email" required autofocus>
         </label>
         <label>Senha
-            <input type="password" name="senha" required value="Admin@123">
+            <input type="password" name="senha" required>
         </label>
         <button class="btn" type="submit">Entrar no sistema</button>
-        <small style="color:#64748b">Acesso inicial: admin@turismo.local / Admin@123</small>
     </form>
 </body>
 </html>
