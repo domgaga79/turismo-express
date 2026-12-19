@@ -1,4 +1,8 @@
 <?php
+// Credenciais publicas de exemplo: somente no ambiente de demonstracao.
+$bacuriDemo = getenv('BACURI_DEMO') === '1';
+$demoEmail = $bacuriDemo ? 'admin@turismo.local' : '';
+$demoPass = $bacuriDemo ? 'Admin@123' : '';
 require_once __DIR__ . '/includes/auth.php';
 if (current_user()) {
     redirect('dashboard.php');
@@ -27,12 +31,19 @@ $flashMessages = consume_flash();
             <div class="toast <?= e($msg['type']) ?>"><?= e($msg['message']) ?></div>
         <?php endforeach; ?>
         <label>E-mail
-            <input type="email" name="email" required autofocus>
+            <input type="email" name="email" required autofocus value="<?= htmlspecialchars($demoEmail, ENT_QUOTES, 'UTF-8') ?>">
         </label>
         <label>Senha
-            <input type="password" name="senha" required>
+            <input type="password" name="senha" required value="<?= htmlspecialchars($demoPass, ENT_QUOTES, 'UTF-8') ?>">
         </label>
         <button class="btn" type="submit">Entrar no sistema</button>
+            <?php if ($bacuriDemo): ?>
+            <div style="margin-top:16px;font-size:.85rem;line-height:1.5" role="note">
+                <strong>Acesso de demonstração</strong><br>
+                E-mail: <code><?= htmlspecialchars($demoEmail, ENT_QUOTES, 'UTF-8') ?></code><br>
+                Senha: <code><?= htmlspecialchars($demoPass, ENT_QUOTES, 'UTF-8') ?></code>
+            </div>
+        <?php endif; ?>
     </form>
 </body>
 </html>
