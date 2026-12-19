@@ -1,5 +1,9 @@
 # Turismo Express
 
+**Site do projeto:** [turismo.bacuridigital.com](https://turismo.bacuridigital.com) · [Catálogo Bacuri Digital](https://github.com/domgaga79/bacuri-sistemas)
+
+> **Escopo deste repositório:** importação inicial parcial do código-fonte. A estrutura SQL foi extraída sem dados de produção; credenciais, dados pessoais e dependências adicionais não acompanham a publicação. A instalação completa ainda precisa ser validada.
+
 Sistema PHP + MySQL para agência de turismo, excursões e pacotes turísticos, no padrão operacional dos sistemas Bacuri Digital.
 
 ## Módulos incluídos
@@ -20,23 +24,17 @@ Sistema PHP + MySQL para agência de turismo, excursões e pacotes turísticos, 
 - Configurações da agência
 - Landing page pública integrada ao WhatsApp
 
-## Instalação
+## Instalação no ambiente de teste
 
-1. Envie a pasta `turismo-express` para o servidor.
-2. Crie um banco MySQL/MariaDB, por exemplo: `bacuridi_turismo`.
-3. Importe o arquivo `install.sql` no phpMyAdmin.
-4. Edite `config/db.php` com os dados reais do banco:
-   - `DB_NAME`
-   - `DB_USER`
-   - `DB_PASS`
-5. Acesse `login.php`.
+1. Prepare um ambiente PHP e MySQL/MariaDB compatível com os requisitos do projeto.
+2. Crie um banco vazio exclusivamente para teste e revise [database/schema.sql](database/schema.sql) antes de importá-lo. O arquivo contém estrutura selecionada; ajustes e dados iniciais podem ser necessários.
+3. Copie `config/db.example.php` para `config/db.php` e configure as credenciais localmente. Não comite o arquivo de configuração real.
+4. Configure a raiz pública conforme a estrutura da aplicação e valide autenticação, permissões e os módulos antes de qualquer implantação.
+5. Crie os usuários iniciais por um procedimento administrativo seguro; não reutilize credenciais de demonstração.
 
 ## Acesso inicial
 
-- E-mail: `admin@turismo.local`
-- Senha: `Admin@123`
-
-Após instalar, altere a senha pelo módulo Usuários.
+A importação não inclui contas pré-configuradas nem dados iniciais de produção. Crie usuários autorizados no ambiente de teste e defina senhas próprias.
 
 ## Publicação sugerida
 
