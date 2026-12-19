@@ -102,8 +102,18 @@ Capturas reais geradas em homologação isolada, com registros inteiramente fict
 
 ![Pacotes turísticos — turismo-express](docs/screenshots/pacotes.jpg)
 
+### Reservas
+
+![Reservas — turismo-express](docs/screenshots/reservas.jpg)
+
+### Pagamentos
+
+![Pagamentos — turismo-express](docs/screenshots/pagamentos.jpg)
+
 ### Acesso de demonstração
 
 ![Acesso de demonstração — turismo-express](docs/screenshots/login.jpg)
 
 [Execução que gerou as capturas](https://github.com/domgaga79/turismo-express/actions/runs/50483487395).
+
+[Execução das telas operacionais](https://github.com/domgaga79/turismo-express/actions/runs/50483935325).
